@@ -58,6 +58,26 @@ if len(sys.argv) > 1:
     sys.exit(0)
 
 
+def choose_interactive_action():
+    print("+-----------------------------+")
+    print("|       SOC LOG ANALYZER      |")
+    print("+-----------------------------+")
+    while True:
+        try:
+            choice = input("\n[1] Analyze a log  [0] Exit\n> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            return False
+        if choice == "1":
+            return True
+        if choice in {"", "0"}:
+            return False
+        print("Choose 1 or 0.")
+
+
+if not choose_interactive_action():
+    sys.exit(0)
+
+
 red="\033[91m"
 green="\033[92m"
 yellow="\033[93m"

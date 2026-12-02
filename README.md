@@ -75,7 +75,7 @@ soc-log-analyzer/
 
 Run `python main.py --json server.log` to write a versioned JSON summary to stdout. It reads UTF-8 text line by line, replaces undecodable bytes, and reports line, word, character, level-mention, and valid IPv4-mention counts. Repeated mentions are counted each time. An unreadable file returns a nonzero status with an error on stderr.
 
-Run `python main.py` for the interactive experience.
+Run `python main.py` to open the main menu. Choose **Analyze a log** to get the file prompt.
 
 ## 📄 Sample Files
 
