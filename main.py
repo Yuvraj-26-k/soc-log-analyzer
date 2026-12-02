@@ -1,5 +1,6 @@
 #----used Modules----
 import re
+from ipaddress import IPv4Address
 import os
 import time
 from datetime import datetime
@@ -92,7 +93,12 @@ while True:
      continue
      
     emails=re.findall(r"\S+@\S+",log)
-    ips=re.findall(r"\d+\.\d+\.\d+\.\d+",log)
+    ips = []
+    for candidate in re.findall(r"(?<![\w.])(?:[0-9]{1,3}\.){3}[0-9]{1,3}(?!\w|\.[0-9])", log):
+        try:
+            ips.append(IPv4Address(candidate))
+        except ValueError:
+            continue
      
     leng1=len(log)
     leng2=len(log.split())

@@ -31,7 +31,7 @@ This project was created to strengthen my understanding of:
   - WARNING Entries
   - ERROR Entries
 - 📧 Extract Email Addresses
-- 🌐 Extract IPv4 Addresses
+- 🌐 Extract valid IPv4 addresses
 - 📏 Display File Size
 - 📅 Display Scan Date & Time
 - 💾 Save scan reports
@@ -57,7 +57,7 @@ This project was created to strengthen my understanding of:
 soc-log-analyzer/
 │
 ├── main.py
-├── sample.log
+├── server.log
 ├── README.md
 └── report.txt (Generated after scan)
 ```
