@@ -1,8 +1,82 @@
 #----used Modules----
+import argparse
+import json
 import re
+import sys
+from ipaddress import IPv4Address
 import os
 import time
 from datetime import datetime
+from pathlib import Path
+
+
+IPV4_CANDIDATE = re.compile(
+    r"(?<![\w.])(?:[0-9]{1,3}\.){3}[0-9]{1,3}(?!\w|\.[0-9])"
+)
+
+
+def find_ipv4(text):
+    for match in IPV4_CANDIDATE.finditer(text):
+        try:
+            yield IPv4Address(match.group())
+        except ValueError:
+            continue
+
+
+def summarize_log(path):
+    summary = {
+        "schema_version": 1,
+        "lines": 0,
+        "words": 0,
+        "characters": 0,
+        "level_mentions": dict.fromkeys(("INFO", "WARNING", "ERROR"), 0),
+        "ipv4_mentions": 0,
+    }
+    with path.open(encoding="utf-8-sig", errors="replace") as log:
+        for line in log:
+            summary["lines"] += 1
+            summary["words"] += len(line.split())
+            summary["characters"] += len(line)
+            for level in summary["level_mentions"]:
+                summary["level_mentions"][level] += line.count(level)
+            summary["ipv4_mentions"] += sum(1 for _ in find_ipv4(line))
+    return summary
+
+
+def json_cli():
+    parser = argparse.ArgumentParser(description="Summarize a local log file as JSON.")
+    parser.add_argument("--json", metavar="LOG", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        print(json.dumps(summarize_log(args.json), indent=2))
+    except OSError as error:
+        parser.exit(1, f"log analyzer: {error}\n")
+
+
+if len(sys.argv) > 1:
+    json_cli()
+    sys.exit(0)
+
+
+def choose_interactive_action():
+    print("+-----------------------------+")
+    print("|       SOC LOG ANALYZER      |")
+    print("+-----------------------------+")
+    while True:
+        try:
+            choice = input("\n[1] Analyze a log  [0] Exit\n> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            return False
+        if choice == "1":
+            return True
+        if choice in {"", "0"}:
+            return False
+        print("Choose 1 or 0.")
+
+
+if not choose_interactive_action():
+    sys.exit(0)
+
 
 red="\033[91m"
 green="\033[92m"
@@ -92,8 +166,8 @@ while True:
      continue
      
     emails=re.findall(r"\S+@\S+",log)
-    ips=re.findall(r"\d+\.\d+\.\d+\.\d+",log)
-     
+    ips = list(find_ipv4(log))
+
     leng1=len(log)
     leng2=len(log.split())
     leng3=len(log.splitlines())

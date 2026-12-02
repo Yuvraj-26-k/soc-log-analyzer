@@ -31,7 +31,7 @@ This project was created to strengthen my understanding of:
   - WARNING Entries
   - ERROR Entries
 - 📧 Extract Email Addresses
-- 🌐 Extract IPv4 Addresses
+- 🌐 Extract valid IPv4 addresses
 - 📏 Display File Size
 - 📅 Display Scan Date & Time
 - 💾 Save scan reports
@@ -57,7 +57,7 @@ This project was created to strengthen my understanding of:
 soc-log-analyzer/
 │
 ├── main.py
-├── sample.log
+├── server.log
 ├── README.md
 └── report.txt (Generated after scan)
 ```
@@ -70,6 +70,12 @@ soc-log-analyzer/
 
 > The application successfully analyzed the selected log file, generated scan statistics, extracted email addresses and IPv4 addresses, and saved the final report to the specified location.
 ---
+
+## JSON output for automation
+
+Run `python main.py --json server.log` to write a versioned JSON summary to stdout. It reads UTF-8 text line by line, replaces undecodable bytes, and reports line, word, character, level-mention, and valid IPv4-mention counts. Repeated mentions are counted each time. An unreadable file returns a nonzero status with an error on stderr.
+
+Run `python main.py` to open the main menu. Choose **Analyze a log** to get the file prompt.
 
 ## 📄 Sample Files
 
